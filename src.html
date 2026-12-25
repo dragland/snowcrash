@@ -101,7 +101,7 @@ vol:[0,1,.6,'Hiss'],tone:[0,1,0,'Song'],heart:[0,1,0,'Heartbeat'],hbpm:[44,76,54
 point:[0,1,0],amber:[0,1,0],still:[0,1,0],size:[.5,1.8,1],dilate:[0,1,0],iris:[0,1,0],core:[0,1,0],y:[-1,1,0],fade:[0,1,1]};
 const DEF=Object.fromEntries(Object.entries(P).map(([k,v])=>[k,v[2]]));
 
-/* Programs. STORYBOARD.md says why each has its shape.
+/* Programs. AGENTS.md says what each is for.
    keys: [start, seconds to get there, targets]; forms: [t, shape]; cues: [t, voice id]; breath: [start, [[seconds, from, to], ...], how many breaths the voice counts].
    What each visit rolls: wait: [t, least, most] seconds added to the pause at t. Together they move the end by at most DRIFT. range: [t, low, high], limits that move with t, and the visit wanders between them ('+' adds to the timeline instead of setting it).
    maybe: keys and ranges added on half of the visits. once: one choice for the visit. flip: a parameter that may change sign. */
@@ -133,6 +133,7 @@ acid:world(1,{warmth:.2,tone:.6,zoom:.05},[[7,20,{zoom:.06,fall:.06,light:.15}],
 sleep:{len:720,wait:[[34,-4,7],[60,-5,8],[96,-6,10],[116,-6,10],[140,-4,8],[300,-20,25]],keys:[[0,0,{light:.022,warmth:1,drift:.3,agitation:.05,weather:.8,fall:0,vol:.35}],[30,12,{lung:.7}],[60,300,{light:.006,drift:.12,vol:.25,agitation:.01}],[360,180,{light:.0006,lung:.2,vol:.08}],[530,20,{fade:0}],[540,150,{vol:0}]],
  forms:[],breath:[[36,br(3,4.5),2],[126,br(4,6),1],[306,br(5,7)]],sinks:true,cues:[[8,'s_still'],[62,'s_loose'],[98,'s_weight'],[142,'s_lids']]}};
 const HASH=location.hash.replace('!',''),PIN={'#same':.5,'#low':0,'#high':1}[HASH],ALL=location.hash.endsWith('!');   // for checks: the plain timeline, or either end of every range. A ! at the end makes every coin land on `maybe`
+// Consecutive visits land about half a range apart, because plain random repeats itself too often.
 const dice=(name,n)=>{return PIN!==undefined?()=>PIN:k=>{let h=2166136261;for(const c of name+k)h=Math.imul(h^c.charCodeAt(0),16777619);h=(h^h>>>15)>>>0;return(h%9973/9973+n*(.38+h%89/89*.24))%1}};
 const DRIFT=.08,visit=(name,n)=>{const d=dice(name,n);return plan(flip(PROG[name],d),d)};
 function flip(p,d){const m=p.maybe;if(!m||!(ALL||PIN===undefined&&d('maybe')<.5))return p;return{...p,odd:true,keys:[...p.keys,...m.keys].sort((a,b)=>a[0]-b[0]),range:{...p.range,...m.range}}}

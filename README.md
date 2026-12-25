@@ -24,7 +24,7 @@ The built page is one file and also opens straight from disk. To reach it from a
 
 ## Change
 
-`AGENTS.md` maps the code. `STORYBOARD.md` says why each program has its shape. The checks need [uv](https://docs.astral.sh/uv/), Chromium and a real GPU:
+`AGENTS.md` maps the code and says what each program is for. The checks need [uv](https://docs.astral.sh/uv/), Chromium and a real GPU:
 
 ```bash
 uv run checks/run.py
