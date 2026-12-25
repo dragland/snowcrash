@@ -29,7 +29,6 @@ function create(ctx,out,{seed}){
  const streamG=gain(0,pump),bands=[];
  for(let i=0;i<STAGES;i++){const b={side:[]};for(const s of[0,1]){const p=ctx.createStereoPanner(),g=gain(0,p),f=filt('bandpass',LO,1,g);p.connect(streamG);split.connect(f,s);b.side.push({p:p.pan,g:g.gain,f})}bands.push(b)}
  const songG=gain(0,pump),song=[[55,55],[82.4,110],[110,165],[164.8,220],[220,275],[277.2,330],[329.6,385],[493.9,495]].map(([f,pure],i)=>{const p=ctx.createStereoPanner(),g=gain(0,p),b=filt('bandpass',f,70,g);p.pan.value=(i%2?1:-1)*i*.11;p.connect(songG);src.connect(b);return{f,pure,g:g.gain,b:b.frequency}});let sung=0;
- // small speakers cannot play the fundamental, so its 2nd and 3rd harmonics carry it
  const heartOut=gain(1,world);
  const vo=gain(1,lim),prox=filt('lowshelf',190,.7,vo),hp=filt('highpass',70,.5,prox);prox.gain.value=2.5;
  const alive=gain(1,lim);
@@ -37,6 +36,7 @@ function create(ctx,out,{seed}){
  const conv=ctx.createConvolver();conv.buffer=ir;conv.connect(gain(.9,alive));const tail=gain(1,conv);
 
  const last=new Map();let age=1,st={...REST},ph=0,ang=0,next=-1,beats=[],said=[],live=new Set(),hush=-1;
+ // small speakers cannot play the fundamental, so its 2nd and 3rd harmonics carry it
  const thud=ctx.createPeriodicWave(Float32Array.of(0,0,0,0),Float32Array.of(0,1,.55,.3),{disableNormalization:true});
  const now=()=>ctx.currentTime,to=(p,v,k)=>p.setTargetAtTime(v,now(),k),
   // the audio thread pays for every scheduled change

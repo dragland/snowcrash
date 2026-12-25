@@ -159,7 +159,7 @@ uniform float world;uniform sampler2D Place,Flow;
 void main(){vec2 R=vec2(textureSize(Acc,0));vec3 c=tone(ivec2(gl_FragCoord.xy),R,texelFetch(Ex,ivec2(0),0).x);
  if(world>.001){vec2 q=(gl_FragCoord.xy/R*2.-1.)*vec2(asp,1.),e=1./vec2(textureSize(Place,0)),uv=gl_FragCoord.xy/R;
   vec3 s=texture(Place,uv).rgb,b=(texture(Place,uv+vec2(e.x,0)).rgb+texture(Place,uv-vec2(e.x,0)).rgb+texture(Place,uv+vec2(0,e.y)).rgb+texture(Place,uv-vec2(0,e.y)).rgb)*.25;
-  s=max(s+(s-b)*.45,min(s,b)*.6);s.r=min(s.r,(s.g+s.b)*1.25+.03);s=min(s*light*6.4,1.1);                                 // never a saturated red
+  s=max(s+(s-b)*.45,min(s,b)*.6);s.r=min(s.r,(s.g+s.b)*1.25+.03);s=min(s*light*6.4,1.1); // never a saturated red
   if(world<1.){float m=texture(Flow,quv(q)).z,g=min(dot(c,vec3(.33))/(dot(s,vec3(.33))+.03),1.);c=mix(c,s,smoothstep(.42,1.,m+.5*(g-.6)*m*(1.-m)));}
   else c=s;}
  c*=fade;c=mix(c*12.92,1.055*pow(min(c,1.),vec3(1./2.4))-.055,step(.0031308,c));
@@ -253,7 +253,6 @@ function makeForm(form){let half=1;const N=384,X0=1.7,w=new Float32Array(N*N),zz
  y.filter='blur(3px)';y.fillStyle='#fff';if(form==='eye'){y.beginPath();y.ellipse(64,sy(.08),sx(1.25)-64,(sy(-.52)-36),0,0,7);y.fill()}else{y.globalAlpha=.8;const t=document.createElement('canvas');t.width=t.height=N;const tx=t.getContext('2d'),im=tx.createImageData(N,N);for(let j=0;j<N;j++)for(let i=0;i<N;i++)im.data.set([255,255,255,Math.min(255,w[j*N+i]*400)],((N-1-j)*N+i)*4);tx.putImageData(im,0,0);y.drawImage(t,sx(-X0),sy(1.15),sx(X0)-sx(-X0),sy(-1.15)-sy(1.15))}
  const sd=y.getImageData(0,0,128,72).data,sr=new Uint8Array(128*72);for(let j=0;j<72;j++)for(let i=0;i<128;i++)sr[j*128+i]=sd[((71-j)*128+i)*4]*(form==='eye'?.9:.75);
  return{h,h1,sr,area,half}}
-
 
 let time=0,frame=0,lastB=0,bv=0,yawS=0,zoff=0,body={x:-2,y:0,vx:0,vy:0,r:.3,w:0},stir=[0,0,0,0],stirv=[0,0],sac={x:.5,y:.1,t:0,tx:.5,ty:.1},blinkT=0,nextBlink=4,fade=1;
 const tri=(set,o)=>{set(o);gl.drawArrays(gl.TRIANGLES,0,3)},bind=(f,w,h)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.viewport(0,0,w,h)};

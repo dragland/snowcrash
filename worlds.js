@@ -50,7 +50,6 @@ float chipOf(float h){return smoothstep(0.,.5,order*1.5-.5*h);}
 M map(vec3 p){M o=M(vec4(0),9.,0.,0.,0.,0.,0.,0.);vec3 q=Up*p*us+Off;float m=1./us,clip=-1e5;
  for(int i=0;i<10;i++){vec4 A=Ca[i],B=Cb[i],C=Cc[i],D=Cd[i];float s=A.z,N=B.w,w=(B.z-s)/N,r=A.w/N,hh=C.z,f=pw/m,cc=chipOf(hh);
   q.xy=mix(q.xy,abs(q.xy),A.xy);vec2 e=q.xy-B.xy,a=abs(e);bool rnd=C.x>.5,side=C.y>.5;if(side)a.x=max(-e.x,0.);float an=rnd?atan(e.y,e.x):0.,lobe=C.x>1.5?1.+.13*abs(fract(an*1.27324)-.5)*2.+.05*abs(fract(an*3.81972)-.5)*2.:1.,h=rnd?length(e)/lobe:max(a.x,a.y),l=rnd?an*B.z:a.x>a.y?e.y:e.x,st=9.,sk=0.,lv=0.,cut=0.,lb=.5,pu=pump*grow,tw=fract(hh*29.3);tw=tw<.3?0.:tw<.55?.34:tw<.8?.785:-.55;
- 
   float k=clamp(ceil((B.z-h)/w),0.,N);
   for(float j=max(k-1.,0.);j<=min(k+1.,N);j++){vec2 v=vec2(B.z-j*w-h,j*r+(j>0.&&j<N?pu*r*.62*(rest(gear*.55-j*1.1+C.w*2.)-.5):0.)-q.z);float g=length(max(v,0.))+min(max(v.x,v.y),0.);if(g<st){st=g;sk=j;}}
   if(k>1.){vec2 v=vec2(B.z-h,-q.z);st=min(st,length(max(v,0.)));}
@@ -64,7 +63,7 @@ M map(vec3 p){M o=M(vec4(0),9.,0.,0.,0.,0.,0.,0.);vec3 q=Up*p*us+Off;float m=1./
    if(b1<st){vec2 g=zig(v1/z1,f/z1,.85+.15*sin(wt*.23+C.w*2.),(5.-3.*cc)*carve*(.2+.8*grow),D.w>1.5?(cc<.5?2.:0.):D.w*(1.-cc),tw*(1.-cc)+pump*.22*(rest(gear*.4+C.w*1.3)-.5));g.x*=z1;if(g.x<st){st=g.x;lv=g.y;sk=9.;}}
    st=min(st,max(b2,0.)+max(.012,f*7.));
    if(!plain&&st<.03&&sk<8.){vec2 g=cuts(vec3(l,h,q.z)+vec3(0.,.013,.021),hh<.35?12.:hh<.7?16.:24.,f+cc*.03,hh);if(rnd)g.x*=min(1.,h/B.z)*(C.x>1.5?.8:1.);if(g.x>st){cut=smoothstep(0.,.006,g.x-st);st=g.x;lv=g.y+5.;}}}
-  if(k>0.||q.z>-.3)st=min(st,max(w*1.1,.5*st));                                                                 // map() asks only the nearest steps, so a ray must not stride past the next one
+  if(k>0.||q.z>-.3)st=min(st,max(w*1.1,.5*st)); // map() asks only the nearest steps, so a ray must not stride past the next one
   if(side){st=max(st,e.x-B.z);float sq=Co[i].w-max(abs(e.y),abs(q.z-Co[i].z)),fl=max(A.w-q.z,e.x-B.z),wl=max(max(B.z-e.x,-q.z),sq);bool on=min(fl,wl)<st;if(on){bool F=fl<wl;st=min(fl,wl);sk=F?N:0.;lv=0.;if(!plain&&st<.05){vec2 g=cuts(F?vec3(e.x,e.y,q.z-A.w)+.013:vec3(e.y,q.z,e.x-B.z)+.013,hh<.5?8.:16.,f+cc*.03,hh);if(g.x>st){cut=smoothstep(0.,.006,g.x-st);st=g.x;lv=g.y+5.;}}}}
   if(abs(C.w-seal)<.5&&iris>0.){vec4 g=lid(e,q.z,B.z,h);if(g.x<st){st=g.x;sk=mod(g.y,2.)*2.;lv=0.;l=g.z;h=g.w;}}
   if(i<9&&Cc[i+1].y>.5)st=max(st,q.z-A.w-.01);

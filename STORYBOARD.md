@@ -6,16 +6,16 @@ The timelines are `PROG` in `src.html`. This is why they have the shape they hav
 2. Something happens by 20 s. After the biggest moment nobody speaks.
 3. Before a peak: slow down, go quiet, one short line, then the drop.
 4. The voice counts a new breathing pace in, once or twice, on the breath itself: first "Breathe in. Breathe out.", after that "In. Out." Then it stops.
-5. No line names a body part, and none tells you how to work the page.
+5. No line tells you how to work the page, and none names a body part except Sleep's "Let your eyes close."
 6. Words thin out. The longest silence is late.
 7. One thing turns into the next. Nothing is cross-faded, laid on top or cut to.
-8. Atmosphere, not characters. The one eye is in Crash and on the menu, and in Crash and the Lab it never gathers more than half its grain.
+8. Atmosphere, not characters. The one eye is in Crash and the Lab, and it never gathers more than half its grain.
 
 ## Menu
 The static is already there, and it is the only thing the menu shows. Temple and water stay a surprise.
 - SNOW CRASH forms out of it once and stands still, made the way the countdown is made.
 - A pointer or a finger melts the letters it crosses, and they grow back.
-- Pointing at a program moves the static the way that program feels: it falls for Crash, folds for Temple, swells for Acid, closes in for Lock-in, sinks for Come down, dims for Sleep (`HINT`). It never shows a colour or a place.
+- Pointing at a program moves the static the way that program feels: it falls for Crash, closes in for Lock-in, dims for Sleep (`HINT`). It never shows a colour or a place.
 
 ## Crash, 4:12 plus however long you hold. From watched, to falling, to one.
 | t | feeling | what happens | voice |
@@ -95,11 +95,11 @@ On half of the visits, and of Endless's, stone blades close the well at the edge
 | 5:06 | slower again; dark by 9:10 | |
 
 ## Endless
-Temple, static, water, static, for as long as it is left on, for a TV. The same evenings at 1/1.7 of the speed with nobody in them: no words, no heart. Between places the static folds into 5 to 12 mirrored parts and turns. `#endless` on the address starts it by itself.
+Temple, static, water, static, for as long as it is left on, for a TV. The same evenings at 1/1.7 of the speed with nobody in them: no words, no heart. Between places the static folds into 5 to 12 mirrored parts and turns.
 
 ## No two visits alike
 `maybe`, `wait`, `range`, `once` and `flip` in `PROG`; `visit()` rolls them.
-- Every stage comes a little sooner or later, by its own amount, so nobody can learn the timing. No one pause moves by more than about 12 s (Sleep's last slowing: 25 s), and a whole visit stays within 8% of its plain length: Crash 4:08-4:32 plus the hold, Temple 3:32-4:08, Acid 3:47-4:21, Lock-in 1:41-1:59, Come down 4:13-4:47, Sleep 11:32-12:49.
+- Every stage comes a little sooner or later, by its own amount, so nobody can learn the timing. No one pause moves by more than about 12 s (Sleep's last slowing: 25 s), and a whole visit stays within 8% of its plain length (`DRIFT`), not counting the hold in Crash.
 - What must stay together moves as one: the countdown on the breath, tighten and hold and let go, "Let go." and the drop. A breathing pace stretches by a few percent so that each stage ends on a whole breath.
 - Limits change with time and each visit wanders between them. Temple: plain stone at first, full carving once awake, clear air at the edge, colours straying three times as far at the bottom. Acid: the swell goes down all evening, the flower has one of five symmetries, and at night you may look up. Crash: the fall may twist either way.
 - Consecutive visits land about half a range apart; plain random repeats itself too often.

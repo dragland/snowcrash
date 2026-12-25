@@ -9,7 +9,6 @@ One offline HTML page, WebGL2 and WebAudio, no libraries. It is used on a phone 
 `uv run checks/run.py [page]` takes about four minutes, exits non-zero on a failure, and leaves pictures of every screen to look at. Run `cost.py` (GPU ms at phone shape), `stills.py` (same visit, any build, side by side) and `words.py` (after recording) by hand.
 - `#same` `#low` `#high` on the address pin every roll of the dice, with both coin flips off. A `!` at the end (`#!`, `#same!`) turns them on. `__sc` is the handle for checks.
 - Headless Chromium draws on the real GPU only with the flags in `lib.py`, which are for Linux. Set `CHROME` to the browser's path if it is not called `chromium` or `google-chrome`. There is one GPU, so run nothing beside a check that measures time.
-- `checks/walk.js` has a hand copy of the Temple's `map()` and checks that the camera stays out of the stone. Change both together.
 
 ## Decided
 - No warnings, consent screens, explanations or debug text, on the page or in replies about it.
