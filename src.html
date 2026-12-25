@@ -17,14 +17,14 @@ body.live{cursor:none}
 button,input{font:inherit;color:inherit;background:none;border:0}
 button{cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
-#menu{position:fixed;inset:42vh 0 0 0;background:linear-gradient(#0000,#000d 6vh);overflow:auto;padding:28px 6vw 32px;transition:opacity 1.5s}
+#menu{position:fixed;inset:auto 0 0 0;max-height:70vh;background:linear-gradient(#0000,#000a 9rem);overflow:auto;padding:7rem 6vw 5vh;transition:opacity 1.5s;text-shadow:0 0 .3em #000,0 0 .7em #000}
 #menu.away{opacity:0;pointer-events:none}
 #menu h1{position:absolute;left:-9999px}
 #menu>div{max-width:84rem;margin:auto}
 #progs{display:grid;grid-template-columns:repeat(9,1fr);gap:0 1.25rem}
-#progs button{padding:14px 0 16px;border-top:2px solid #33363b;color:#fff;font-weight:600;font-size:1.1rem;white-space:nowrap}
-#progs button:focus-visible{outline:0;border-color:#fff}
-#progs #cog{color:#8d929a}
+#progs button{padding:14px 0 16px;color:#fff;font-weight:600;font-size:1.1rem;white-space:nowrap;transition:color .4s}
+#progs:has(:focus-visible) button:not(:focus-visible),#progs #cog:not(:focus-visible){color:#8d929a}
+#progs button:focus-visible{outline:0}
 #set{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:14px;font-size:.875rem;align-items:center}
 #set label{display:grid;grid-template-columns:3.2rem 9rem;align-items:center;height:2.75rem}
 #set div{display:flex;gap:28px}
@@ -44,9 +44,9 @@ input[type=range]{accent-color:#c9ccd1;width:100%;min-width:0;margin:0}
 #sl{overflow:auto;flex:1;min-height:0;padding:.7rem 0 2rem;scrollbar-width:none;-webkit-mask-image:linear-gradient(#0000,#000 .7rem calc(100% - 2.4rem),#0000);mask-image:linear-gradient(#0000,#000 .7rem calc(100% - 2.4rem),#0000)}
 #sl label{display:grid;grid-template-columns:7rem 1fr;gap:10px;align-items:center;height:2.1rem}
 [hidden]{display:none!important}
-@media(hover:hover){#progs button:hover{border-color:#fff}#lab button:hover{color:#fff}}
+@media(hover:hover){#progs:has(:hover) button:not(:hover){color:#8d929a}#progs #cog:hover,#lab button:hover{color:#fff}}
 @media(max-width:1200px){#progs{grid-template-columns:repeat(3,1fr);gap:0 1rem}}
-@media(max-height:560px){#progs{grid-template-columns:repeat(5,1fr)}#menu{top:34vh}}
+@media(max-height:560px){#progs{grid-template-columns:repeat(5,1fr)}#menu{padding-top:3rem;padding-bottom:1rem}}
 @media(max-width:900px) and (orientation:portrait){#lab{left:0;top:auto;width:auto;height:48dvh;padding:2.4rem 18px 0;background:linear-gradient(#0000,#000d 2.6rem)}#sl label{height:2.6rem}}
 </style>
 </head>
@@ -167,9 +167,16 @@ let hush=0;function caption(m){const e=$('#cap');clearTimeout(hush);e.textConten
 
 function nextLeg(){P0=leg(++legN);t=0;cueI=formI=0;went=Math.random()*9;ran=0;Q=freshQ()}
 let lost='',went=0,ran=0,legN=0,calm=null,mode='menu',P0=null,t=0,last=0,cueI=0,formI=0,wake=null,labB=0,lastB=0,beat=0,capsOn=store.get('caps2',false);
-const MENU={...DEF,light:.045,fall:.04,drift:.35,gather:.95,size:.78,y:.52,weather:.4,agitation:.05};
+const MENU={...DEF,warmth:0,light:.1,fall:.1,drift:.3,settle:.86,weather:.3,agitation:.05};
+// How the static moves while a button is pointed at. It never shows what is inside.
+const HINT={crash:{fall:1.2},temple:{fold:1,folds:8,drift:1,fall:.2},acid:{drift:1,weather:1,fall:0},lock:{focus:.4,fall:-.3,drift:.05},down:{sink:.4,fall:0},sleep:{light:.035,fall:0,drift:.1},endless:{fall:.35,spin:.25},lab:{settle:.35,agitation:.6}};
+let hint=null,shown=null,menuS=0,title=[];
+function menuParams(dt){menuS+=dt;while(title.length&&title[0][0]<=menuS)Field.form(title.shift()[1]);const next=title.length?title[0][0]-menuS:9,over=$('#menu').offsetHeight/innerHeight,want={...MENU,...HINT[hint],y:over*.92,size:Math.min(.88,1.15*(1-over))};
+ if(!shown)shown={...want,settle:0};const q=1-Math.exp(-dt/.45);for(const k in want)shown[k]=lerp(shown[k],want[k],q);
+ return{...shown,folds:want.folds,gather:next<.45?.28:menuS<.9?0:.95}}
+const opening=first=>{menuS=0;shown=null;Field.form(first?'SNOW':TITLE);title=first?[[2.3,'CRASH'],[4,TITLE]]:[]};
 const freshBout=()=>({done:false,held:false,time:0,wait:0,depth:0,sum:0});let bout=freshBout();
-const TITLE=()=>innerHeight>innerWidth?'SNOW|CRASH':'SNOW CRASH',SHAPES=['SNOW CRASH','SNOW|CRASH','lights','eye','dot',...numF.map(x=>x[1])],unbuilt=()=>SHAPES.some(f=>Field.warm(f));
+const TITLE='SNOW|CRASH',SHAPES=['SNOW','CRASH',TITLE,'lights','eye','dot',...numF.map(x=>x[1])],unbuilt=()=>SHAPES.some(f=>Field.warm(f));
 function start(name){
  while(unbuilt());initAudio();instrument();mode=name;if(PROG[name]){const n=store.num('visits.'+name,Math.floor(Math.random()*500),0,1e6);store.set('visits.'+name,n+1);P0=visit(name,n)}else if(name==='endless')P0=leg(legN=Math.random()*1e5|0),calm=null;else P0=null;t=0;cueI=formI=0;lastB=beat=0;bout=freshBout();Q=freshQ();
  Field.reset();caption('');showMenu(false);went=Math.random()*9;ran=0;hidePill();$('#lab').hidden=name!=='lab';document.body.classList.toggle('live',name!=='lab');
@@ -183,7 +190,7 @@ let film=null,wakeN=0;async function stayAwake(){const n=++wakeN;try{const w=awa
 function quiet(){if(!A)return;const n=A.ac.currentTime;A.out.gain.cancelScheduledValues(0);A.out.gain.setTargetAtTime(0,n,.05);doze(600)}
 function leave(){wakeN++;wake?.release().catch(()=>{});wake=null;film?.pause()}
 let menuT=0;function showMenu(on){const m=$('#menu');clearTimeout(menuT);if(on){m.classList.add('away');m.hidden=false;menuT=setTimeout(()=>m.classList.remove('away'),30)}else{m.classList.add('away');menuT=setTimeout(()=>m.hidden=true,1500)}}
-function toMenu(){mode='menu';P0=null;Field.form(TITLE());caption('');hidePill();$('#lab').hidden=true;document.body.classList.remove('live');showMenu(true)}
+function toMenu(){mode='menu';P0=null;opening(false);caption('');hidePill();$('#lab').hidden=true;document.body.classList.remove('live');showMenu(true)}
 function stop(){if(mode==='menu')return;if(lost==='dark')return location.reload();quiet();leave();bout.held=false;Field.reset();toMenu()}
 function finish(){if(mode==='sleep'){quiet();mode='dark';hidePill();return} // keeps the wake lock: without it a TV or PC would light up its screensaver
  A.out.gain.setTargetAtTime(0,A.ac.currentTime,.6);doze(4000);toMenu();leave()}
@@ -210,7 +217,7 @@ addEventListener('pointerdown',e=>{wakeAudio();if(e.target===pill||pill.contains
 
 let lx=0,ly=0;addEventListener('pointermove',e=>{const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(e.pointerType!=='touch'&&(P0||mode==='lab')&&Math.hypot(dx,dy)>6)offerStop();
  if(mode!=='sleep'&&mode!=='dark')Field.stir((lx/innerWidth*2-1)*Field.asp,1-ly/innerHeight*2,clamp(dx*.12,-5,5),clamp(-dy*.12,-5,5))});
-document.querySelectorAll('#progs [data-p]').forEach(b=>b.onclick=()=>{if(mode==='menu')start(b.dataset.p)});
+document.querySelectorAll('#progs [data-p]').forEach(b=>{b.onclick=()=>{if(mode==='menu')start(b.dataset.p)};b.onpointerenter=e=>{if(e.pointerType!=='touch')hint=b.dataset.p};b.onfocus=()=>{if(b.matches(':focus-visible'))hint=b.dataset.p};b.onpointerleave=b.onblur=()=>hint=null});
 $('#cog').onclick=()=>{const s=$('#set');s.hidden=!s.hidden;$('#cog').setAttribute('aria-expanded',!s.hidden);if(!s.hidden)s.scrollIntoView({block:'nearest'})};
 
 let strobeOn=store.get('strobe2',true)!==false,hz=60,tick=0,flk=1;
@@ -264,7 +271,7 @@ function frameFn(now){
  if(!manual)keepUp(raw);report(raw,t);
  let o,b=0;
  if(mode==='menu'||mode==='crash'||mode==='endless'||mode==='lab')Field.prime();
- if(mode==='menu')o={...MENU};
+ if(mode==='menu')o=menuParams(dt);
  else if(mode==='lab'){o=labParams(dt);const T=60/o.bpm;labB=(labB+dt/T)%1;b=labB<.4?.5-.5*Math.cos(Math.PI*labB/.4):.5+.5*Math.cos(Math.PI*(labB-.4)/.6)}
  else{
   if(!ledge(dt,raw))t+=dt;o=varied(P0,paramsAt(P0,t),t);b=breathAt(P0,t);
@@ -307,9 +314,9 @@ $('#who').onclick=()=>{vset=(vset+1)%VNAMES.length;store.set('vset',vset);whoLab
  loadVoice().then(()=>{if(mode!=='menu')return;say('c_point');clearTimeout(whoT);whoT=setTimeout(()=>{if(mode==='menu')quiet()},4000)})};
 function stroLabel(){$('#stro').textContent='Strobe '+(strobeOn?'on':'off')}$('#stro').onclick=()=>{strobeOn=!strobeOn;store.set('strobe2',strobeOn);stroLabel()};stroLabel();
 function capLabel(){$('#capb').textContent='Captions '+(capsOn?'on':'off')}function toggleCaps(){capsOn=!capsOn;store.set('caps2',capsOn);capLabel()}$('#capb').onclick=toggleCaps;capLabel();
-let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{Field.resize();if(mode==='menu')Field.form(TITLE())},80)});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>Field.resize(),80)});
 {const s=store.get('tier2',null);if(s?.[0]>=0)Field.tier=Math.round(s[0]);const n=store.get('near5',null);[0,1].forEach(i=>Field.nears[i]=clamp(Math.round(+n?.[i])||0,0,6));if(!n&&touch)Field.nears[0]=4,Field.nears[1]=2}
-toMenu();requestAnimationFrame(loop);
+toMenu();opening(true);requestAnimationFrame(loop);
 window.__sc={P,VBUF:()=>VBUF,keepUp,tryFiner,get tuning(){return tuning},get Q(){return Q},visit,leg,varied,get P0(){return P0},get A(){return A},Field,PROG,paramsAt,breathAt,grip,frame(n){manual=true;frameFn(n)},start,stop,seek(x){t=x;cueI=P0.cues.filter(c=>c[0]<x).length;formI=P0.forms.filter(c=>c[0]<=x).length;if(formI)Field.form(P0.forms[formI-1][1]);if(x>P0.bout)bout.done=true},get s(){return{flk,...bout,hz,mode,t}}};
 </script>
 </body>

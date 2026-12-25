@@ -18,7 +18,9 @@ with browser() as b:
     g.tap("[data-p=lock]"); time.sleep(1); JS(g,"__sc.seek(__sc.P0.len-.5)"); time.sleep(2); ok("Lock-in ends in the menu",mode(g)=="menu" and not has(g,"#menu","away"))
     g.set_viewport_size({"width":851,"height":390}); time.sleep(1.5); shot("side_menu.png"); g.tap("#cog"); time.sleep(.4); shot("side_settings.png"); g.tap("[data-p=lab]"); time.sleep(2.2); shot("side_lab.png"); g.close()
     # desktop, and what a remote can do
-    g=page(b,init=LOCKS,viewport={"width":1600,"height":900}); time.sleep(2); shot("desk_menu.png"); g.keyboard.press("ArrowRight"); g.keyboard.press("ArrowRight"); ok("arrows move",JS(g,"document.activeElement.dataset.p")=="temple"); JS(g,"window.B=new Set()")
+    g=page(b,init=LOCKS,viewport={"width":1600,"height":900}); time.sleep(2); shot("desk_menu.png"); g.keyboard.press("ArrowRight"); g.keyboard.press("ArrowRight"); ok("arrows move",JS(g,"document.activeElement.dataset.p")=="temple"); JS(g,"document.activeElement.blur()"); time.sleep(4)
+    fall=lambda: JS(g,"__sc.Field.S.fall"); a=fall(); g.hover("[data-p=crash]"); time.sleep(2); c=fall(); g.mouse.move(800,300); time.sleep(2.5); ok("the static moves like what you point at, and stops",c>.9 and abs(fall()-a)<.05 and JS(g,"__sc.Field.X.world")==0,f"{a:.2f} {c:.2f} {fall():.2f}")
+    g.keyboard.press("ArrowRight"); g.keyboard.press("ArrowRight"); JS(g,"window.B=new Set()")
     for i in range(8): g.keyboard.down("Enter"); time.sleep(.03); JS(g,"B.add(__sc.A.body)")
     g.keyboard.up("Enter"); time.sleep(.3); ok("holding Enter starts it once",JS(g,"B.size")==1); JS(g,"__sc.stop();__sc.start('temple');__sc.stop();__sc.start('temple')"); time.sleep(.4); ok("one screen lock while playing",JS(g,"held()")==1); JS(g,"__sc.stop()"); time.sleep(.3); ok("none in the menu",JS(g,"held()")==0); time.sleep(1.5)
     g.click("#cog"); time.sleep(.3); shot("desk_settings.png"); g.click("[data-p=endless]"); time.sleep(2); g.keyboard.press("Tab"); ok("Tab cannot reach a hidden Stop",JS(g,"document.activeElement.id")!="stopb"); g.keyboard.press("c"); time.sleep(.3); ok("c writes nothing",quiet(g)); g.keyboard.press("c")

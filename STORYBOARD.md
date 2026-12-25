@@ -11,6 +11,12 @@ The timelines are `PROG` in `src.html`. This is why they have the shape they hav
 7. One thing turns into the next. Nothing is cross-faded, laid on top or cut to.
 8. Atmosphere, not characters. The one eye is in Crash and on the menu, and in Crash and the Lab it never gathers more than half its grain.
 
+## Menu
+The static is already there, and it is the only thing the menu shows. Temple and water stay a surprise.
+- SNOW melts into CRASH, then both stand still, made the way the countdown is made. Coming back from a program skips the opening.
+- A pointer or a finger melts the letters it crosses, and they grow back.
+- Pointing at a program moves the static the way that program feels: it falls for Crash, folds for Temple, swells for Acid, closes in for Lock-in, sinks for Come down, dims for Sleep (`HINT`). It never shows a colour or a place.
+
 ## Crash, 4:12 plus however long you hold. From watched, to falling, to one.
 | t | feeling | what happens | voice |
 |---|---|---|---|

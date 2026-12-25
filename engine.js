@@ -70,7 +70,7 @@ float memOf(float w){return fract(w)/.99;}float denOf(float w){return floor(w)/2
 `;
 const UPD=GR+`
 uniform sampler2D A,B,U,F0,F1;uniform float fall,spin,bvz,depth,gather,agit,life,throat,share,blink,dil,isEye,kill,formz,fsz,zoff,sink;
-uniform vec4 body;uniform vec2 gz,fpos;uniform mat3 pose;uniform sampler2D Flow;uniform float ride,wake,fold,folds;
+uniform vec4 body,stir;uniform vec2 gz,fpos,stirv;uniform mat3 pose;uniform sampler2D Flow;uniform float ride,wake,fold,folds,firm;
 vec2 current(vec2 p){vec2 u=texture(U,quv(p)).xy;if(fold<.003)return u;float r=length(p),near=smoothstep(.08,.5,r),a=atan(p.y,p.x),s=6.28318/folds,k=floor(a/s+.5)*s,b=a-k,m=sign(b+1e-6);r=min(r,min(asp,1.)*1.05);b=abs(b);vec2 v=texture(U,quv(r*vec2(cos(b),sin(b)))).xy;float e=s*.5;vec2 n=vec2(-sin(e),cos(e));v.y*=smoothstep(0.,.3,r*b);v-=n*dot(v,n)*(1.-smoothstep(0.,.3,r*(e-b)));v.y*=m;float c=cos(k),d=sin(k);return mix(u,vec2(c*v.x-d*v.y,d*v.x+c*v.y)*1.6,fold*near);}
 layout(location=0) out vec4 oA;layout(location=1) out vec4 oB;
 vec3 homeAt(vec3 h){ivec2 hc=ivec2(h.xy*256.);vec4 a=texelFetch(F0,hc,0);float w=texelFetch(F1,hc,0).x;vec3 p=a.xyz;
@@ -83,7 +83,7 @@ void main(){ivec2 c=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(A,c,0),b=texelFetch
  float mem=memOf(b.w),den=denOf(b.w),want=step(id.x,gather*share);
  float L=min(life,mix(9.,1.1,ride))*(.5+id.y)*mix(1.,1.6,want);
  a.w+=dt/L;
- vec3 hm=homeAt(h3(ivec3(c,3)));float hz=formz+hm.z*fsz;vec2 hq=(hm.xy*fsz)*(formz/max(hz,.2))+fpos;
+ vec3 hm=homeAt(h3(ivec3(c,3)));hm.z*=1.-.85*firm;float hz=formz+hm.z*fsz;vec2 hq=(hm.xy*fsz)*(formz/max(hz,.2))+fpos;
  bool dead=a.w>=1.||a.z<ZN||a.z>ZF*1.05||any(greaterThan(abs(a.xy),dom*1.02))||kill>.5;
  float ze;
  if(dead){
@@ -106,10 +106,10 @@ void main(){ivec2 c=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(A,c,0),b=texelFetch
  {vec2 d=a.xy-body.xy;float r=length(d);v.xy+=d/max(r,1e-3)*body.w*2.6*dt*(r/body.z)*exp(-r*r/(body.z*body.z*.8))*near;}
  mem+=(want-mem)*(1.-exp(-dt*(want>.5?2.2:3.5)));
  if(want>.5){
-  vec2 d=hq-a.xy;float r=length(d),k=mix(4.,30.,id2.z)*mem;
+  vec2 d=hq-a.xy,s=a.xy-stir.xy;float r=length(d),melt=min(stir.w,1.)*exp(-dot(s,s)/.08),k=mix(mix(4.,30.,id2.z),mix(26.,60.,id2.z),firm)*mem*(1.-.98*melt);v.xy+=stirv*melt*(.4+id2.x)*dt*6.;
   vec2 acc=d*min(1.,.45/max(r,1e-3))*k;float dz=clamp(hz-a.z,-.6,.6);
   v+=vec3(acc,dz*k)*dt;v*=exp(-dt*mix(2.,2.*sqrt(max(k,.01)),.8)*mem);
-  v.xy+=u*dt*2.;
+  v.xy+=u*dt*2.*(1.-firm*(1.-melt));
   a.w+=dt*smoothstep(.5,1.2,r)*2.;}
  a.xy+=(v.xy-a.xy*v.z/ze*(1.-mem*.85))*dt;a.z+=v.z*dt;
  oA=a;oB=vec4(v,floor(den*255.)+clamp(mem,0.,1.)*.99);}`;
@@ -271,12 +271,12 @@ function step(dt0){
   gl.disable(gl.BLEND);
   if(kill){bind(p0.f,FW,FH);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);bind(u0.f,FW,FH);gl.clear(gl.COLOR_BUFFER_BIT)}
   const fs=[FW,FH],fl=(d,o)=>{bind(d.f,FW,FH);tri(pF,{...C,fs,body:vel,bvel:bV,stir,stirv,drift:S.drift*hush,...o})};
-  fl(u1,{pass:0,U:u0.t,Pr:p0.t});fl(dv,{pass:1,U:u1.t,Pr:p0.t});for(let i=0;i<14;i++){fl(p1,{pass:2,U:dv.t,Pr:p0.t});[p0,p1]=[p1,p0]}fl(u0,{pass:3,U:u1.t,Pr:p0.t});stir[3]*=Math.exp(-dt*8);
-  const eye=form==='eye',dots=form==='lights'||form==='dot',aim=1-ss(0,.2,S.throat),gz=[aim*sac.x*.42,aim*sac.y*.2],yawT=eye||dots?0:.16*Math.sin(time*.4),yaw=(yawS+=(yawT-yawS)*(1-Math.exp(-dt*1.3))),pit=dots?.12*Math.sin(time*.37)*(1-.6*lock):0;
+  fl(u1,{pass:0,U:u0.t,Pr:p0.t});fl(dv,{pass:1,U:u1.t,Pr:p0.t});for(let i=0;i<14;i++){fl(p1,{pass:2,U:dv.t,Pr:p0.t});[p0,p1]=[p1,p0]}fl(u0,{pass:3,U:u1.t,Pr:p0.t});stir[3]*=Math.exp(-dt*5);
+  const eye=form==='eye',dots=form==='lights'||form==='dot',aim=1-ss(0,.2,S.throat),gz=[aim*sac.x*.42,aim*sac.y*.2],yawT=+form?.16*Math.sin(time*.4):0,yaw=(yawS+=(yawT-yawS)*(1-Math.exp(-dt*1.3))),pit=dots?.12*Math.sin(time*.37)*(1-.6*lock):0;
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
   // screen right-handed with z away from the viewer, so relief is subtracted
   const pose=[cy,sp*sy,cp*sy, 0,cp,-sp, sy,-sp*cy,-cp*cy];
-  bind(g[1-gi].f,TW,rows);tri(pU,{...C,A:g[gi].a,B:g[gi].b,U:u0.t,Flow:flowT?flowT.t:sk,ride:riding(),wake:X.world,fold:S.fold,folds:S.folds,F0,F1,fall:S.fall*(1-.55*lock),spin:S.spin,bvz:bv*.62+S.beat*.35,sink:S.sink,depth:S.depth,gather:S.gather,agit:S.agitation*hush,life:.03*Math.pow(133,S.settle),throat:S.throat,share:shareNow(),blink:eye?bl:0,dil:X.dilate,isEye:eye?1:0,kill,body:vel,gz,pose,fpos:[0,X.y],fsz:fsz(),zoff:zoff%4096,formz:1.25-.2*S.breath-.1*lock});
+  bind(g[1-gi].f,TW,rows);tri(pU,{...C,A:g[gi].a,B:g[gi].b,U:u0.t,Flow:flowT?flowT.t:sk,ride:riding(),wake:X.world,fold:S.fold,folds:S.folds,F0,F1,fall:S.fall*(1-.55*lock),spin:S.spin,bvz:bv*.62+S.beat*.35,sink:S.sink,depth:S.depth,gather:S.gather,agit:S.agitation*hush,life:.03*Math.pow(133,S.settle),throat:S.throat,share:shareNow(),blink:eye?bl:0,stir,stirv,firm:/[A-Z]/.test(form)?1:0,dil:X.dilate,isEye:eye?1:0,kill,body:vel,gz,pose,fpos:[0,X.y],fsz:fsz(),zoff:zoff%4096,formz:1.25-.2*S.breath-.1*lock});
   gi=1-gi;kill=0}
  render()}
 let exF=-1,lastDt=1/60;
