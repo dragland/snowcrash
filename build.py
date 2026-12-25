@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Put worlds.js, engine.js, sound.js and every complete voice set into src.html and write one offline file.
 build.py publishes to site/index.html; build.py <path> writes a private copy. The first voice in NAMES is the default."""
 import json,base64,pathlib,subprocess,sys

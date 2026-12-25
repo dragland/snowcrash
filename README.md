@@ -11,8 +11,7 @@ Static that turns into places. Put headphones on, turn the lights off, press Cra
 ## Run It
 
 ```bash
-python3 build.py
-python3 serve.py 127.0.0.1 53317
+./build.py && ./serve.py
 ```
 
-Open http://localhost:53317. For a phone or a TV, give `serve.py` your computer's network address instead. Add `#endless` to the address to leave it running on a TV.
+Open http://localhost:53317. For a phone or TV, run `./serve.py <your-ip>`. Add `#endless` to the address to leave it running.
