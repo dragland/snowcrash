@@ -1,0 +1,7 @@
+/site/
+telemetry.log*
+.venv/
+__pycache__/
+.ruff_cache/
+*.wav
+!voice/*/ref.wav
