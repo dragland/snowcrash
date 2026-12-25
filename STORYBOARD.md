@@ -13,7 +13,7 @@ The timelines are `PROG` in `src.html`. This is why they have the shape they hav
 
 ## Menu
 The static is already there, and it is the only thing the menu shows. Temple and water stay a surprise.
-- SNOW melts into CRASH, then both stand still, made the way the countdown is made. Coming back from a program skips the opening.
+- SNOW CRASH forms out of it once and stands still, made the way the countdown is made.
 - A pointer or a finger melts the letters it crosses, and they grow back.
 - Pointing at a program moves the static the way that program feels: it falls for Crash, folds for Temple, swells for Acid, closes in for Lock-in, sinks for Come down, dims for Sleep (`HINT`). It never shows a colour or a place.
 

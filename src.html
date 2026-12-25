@@ -170,13 +170,12 @@ let lost='',went=0,ran=0,legN=0,calm=null,mode='menu',P0=null,t=0,last=0,cueI=0,
 const MENU={...DEF,warmth:0,light:.1,fall:.1,drift:.3,settle:.86,weather:.3,agitation:.05};
 // How the static moves while a button is pointed at. It never shows what is inside.
 const HINT={crash:{fall:1.2},temple:{fold:1,folds:8,drift:1,fall:.2},acid:{drift:1,weather:1,fall:0},lock:{focus:.4,fall:-.3,drift:.05},down:{sink:.4,fall:0},sleep:{light:.035,fall:0,drift:.1},endless:{fall:.35,spin:.25},lab:{settle:.35,agitation:.6}};
-let hint=null,shown=null,menuS=0,title=[];
-function menuParams(dt){menuS+=dt;while(title.length&&title[0][0]<=menuS)Field.form(title.shift()[1]);const next=title.length?title[0][0]-menuS:9,over=$('#menu').offsetHeight/innerHeight,want={...MENU,...HINT[hint],y:over*.92,size:Math.min(.88,1.15*(1-over))};
+let hint=null,shown=null,menuS=0;
+function menuParams(dt){menuS+=dt;const over=$('#menu').offsetHeight/innerHeight,want={...MENU,...HINT[hint],y:over*.92,size:Math.min(.88,1.15*(1-over))};
  if(!shown)shown={...want,settle:0};const q=1-Math.exp(-dt/.45);for(const k in want)shown[k]=lerp(shown[k],want[k],q);
- return{...shown,folds:want.folds,gather:next<.45?.28:menuS<.9?0:.95}}
-const opening=first=>{menuS=0;shown=null;Field.form(first?'SNOW':TITLE);title=first?[[2.3,'CRASH'],[4,TITLE]]:[]};
+ return{...shown,folds:want.folds,gather:menuS<.5?0:.95}}
 const freshBout=()=>({done:false,held:false,time:0,wait:0,depth:0,sum:0});let bout=freshBout();
-const TITLE='SNOW|CRASH',SHAPES=['SNOW','CRASH',TITLE,'lights','eye','dot',...numF.map(x=>x[1])],unbuilt=()=>SHAPES.some(f=>Field.warm(f));
+const TITLE='SNOW|CRASH',SHAPES=[TITLE,'lights','eye','dot',...numF.map(x=>x[1])],unbuilt=()=>SHAPES.some(f=>Field.warm(f));
 function start(name){
  while(unbuilt());initAudio();instrument();mode=name;if(PROG[name]){const n=store.num('visits.'+name,Math.floor(Math.random()*500),0,1e6);store.set('visits.'+name,n+1);P0=visit(name,n)}else if(name==='endless')P0=leg(legN=Math.random()*1e5|0),calm=null;else P0=null;t=0;cueI=formI=0;lastB=beat=0;bout=freshBout();Q=freshQ();
  Field.reset();caption('');showMenu(false);went=Math.random()*9;ran=0;hidePill();$('#lab').hidden=name!=='lab';document.body.classList.toggle('live',name!=='lab');
@@ -190,7 +189,7 @@ let film=null,wakeN=0;async function stayAwake(){const n=++wakeN;try{const w=awa
 function quiet(){if(!A)return;const n=A.ac.currentTime;A.out.gain.cancelScheduledValues(0);A.out.gain.setTargetAtTime(0,n,.05);doze(600)}
 function leave(){wakeN++;wake?.release().catch(()=>{});wake=null;film?.pause()}
 let menuT=0;function showMenu(on){const m=$('#menu');clearTimeout(menuT);if(on){m.classList.add('away');m.hidden=false;menuT=setTimeout(()=>m.classList.remove('away'),30)}else{m.classList.add('away');menuT=setTimeout(()=>m.hidden=true,1500)}}
-function toMenu(){mode='menu';P0=null;opening(false);caption('');hidePill();$('#lab').hidden=true;document.body.classList.remove('live');showMenu(true)}
+function toMenu(){mode='menu';P0=null;menuS=0;shown=null;Field.form(TITLE);caption('');hidePill();$('#lab').hidden=true;document.body.classList.remove('live');showMenu(true)}
 function stop(){if(mode==='menu')return;if(lost==='dark')return location.reload();quiet();leave();bout.held=false;Field.reset();toMenu()}
 function finish(){if(mode==='sleep'){quiet();mode='dark';hidePill();return} // keeps the wake lock: without it a TV or PC would light up its screensaver
  A.out.gain.setTargetAtTime(0,A.ac.currentTime,.6);doze(4000);toMenu();leave()}
@@ -316,7 +315,7 @@ function stroLabel(){$('#stro').textContent='Strobe '+(strobeOn?'on':'off')}$('#
 function capLabel(){$('#capb').textContent='Captions '+(capsOn?'on':'off')}function toggleCaps(){capsOn=!capsOn;store.set('caps2',capsOn);capLabel()}$('#capb').onclick=toggleCaps;capLabel();
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>Field.resize(),80)});
 {const s=store.get('tier2',null);if(s?.[0]>=0)Field.tier=Math.round(s[0]);const n=store.get('near5',null);[0,1].forEach(i=>Field.nears[i]=clamp(Math.round(+n?.[i])||0,0,6));if(!n&&touch)Field.nears[0]=4,Field.nears[1]=2}
-toMenu();opening(true);requestAnimationFrame(loop);
+toMenu();requestAnimationFrame(loop);
 window.__sc={P,VBUF:()=>VBUF,keepUp,tryFiner,get tuning(){return tuning},get Q(){return Q},visit,leg,varied,get P0(){return P0},get A(){return A},Field,PROG,paramsAt,breathAt,grip,frame(n){manual=true;frameFn(n)},start,stop,seek(x){t=x;cueI=P0.cues.filter(c=>c[0]<x).length;formI=P0.forms.filter(c=>c[0]<=x).length;if(formI)Field.form(P0.forms[formI-1][1]);if(x>P0.bout)bout.done=true},get s(){return{flk,...bout,hz,mode,t}}};
 </script>
 </body>
