@@ -1,7 +1,7 @@
 # Snow Crash
 One offline HTML page, WebGL2 and WebAudio, no libraries. It is used on a phone over the home network, and on a TV with `#endless`.
 
-- `src.html` page, programs, session, quality · `engine.js` the grain and how a world is shown · `worlds.js` Temple and Acid · `sound.js` one body of noise · `lines.json` + `voice/` the spoken lines.
+- `src.html` page, programs, session, quality · `engine.js` the grain and how a world is shown · `worlds.js` Temple and Acid · `sound.js` one body of noise · `lines.json` + `voice/` the spoken lines, recorded by `voice.py`.
 - **`python3 build.py` publishes** when `serve.py` is running: it writes `site/index.html`, which the network sees at once. `python3 build.py some/path.html` makes a private copy; work on that.
 - `telemetry.log` holds what each device really managed. Read it before judging speed on a phone, because a desktop GPU hides the cost.
 
