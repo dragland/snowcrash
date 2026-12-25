@@ -1,6 +1,10 @@
 # Snow Crash
 
-Static that turns into places. Put headphones on, turn the lights off, press Crash.
+> “This Snow Crash thing—is it a virus, a drug, or a religion?”
+>
+> Juanita shrugs. “What’s the difference?”
+>
+> — Neal Stephenson
 
 <div align="center">
   <img src="docs/static.webp" width="31%" />
